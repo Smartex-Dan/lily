@@ -1,55 +1,68 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { sql } from "drizzle-orm";
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 /**
- * Core user table backing auth flow.
+ * Core user table. Every visitor gets an anonymous guest session (see
+ * server/_core/session.ts) so their cart persists — there is no login flow.
  * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
+ *
+ * Backed by SQLite (a single local file, no hosted database required — see
+ * DATABASE_URL in .env). Swap the driver in server/db.ts if you outgrow it.
  */
-export const users = mysqlTable("users", {
+export const users = sqliteTable("users", {
   /**
    * Surrogate primary key. Auto-incremented numeric value managed by the database.
    * Use this for relations between tables.
    */
-  id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
-  openId: varchar("openId", { length: 64 }).notNull().unique(),
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  /** Opaque guest-session identifier. Unique per visitor. */
+  openId: text("openId").notNull().unique(),
   name: text("name"),
-  email: varchar("email", { length: 320 }),
-  loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-  lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+  email: text("email"),
+  loginMethod: text("loginMethod"),
+  role: text("role", { enum: ["user", "admin"] }).default("user").notNull(),
+  createdAt: integer("createdAt", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
+  updatedAt: integer("updatedAt", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`)
+    .$onUpdate(() => new Date()),
+  lastSignedIn: integer("lastSignedIn", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
 });
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-export const products = mysqlTable("products", {
-  id: int("id").autoincrement().primaryKey(),
-  name: varchar("name", { length: 255 }).notNull(),
+export const products = sqliteTable("products", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  name: text("name").notNull(),
   description: text("description").notNull(),
-  price: int("price").notNull(), // stored in cents
-  category: varchar("category", { length: 100 }).notNull(), // 'blend', 'single-origin', 'accessory'
-  roastLevel: varchar("roastLevel", { length: 50 }), // 'light', 'medium', 'dark'
-  tastingNotes: text("tastingNotes"), // JSON string or comma-separated
-  grindOptions: text("grindOptions"), // JSON array: ['whole-bean', 'medium-grind', 'fine-grind']
+  price: integer("price").notNull(), // stored in cents
+  category: text("category").notNull(), // 'skincare', 'cosmetics', 'accessory'
+  finish: text("finish"), // e.g. 'matte', 'dewy', 'satin'
+  keyIngredients: text("keyIngredients"), // comma-separated highlight ingredients
+  variantOptions: text("variantOptions"), // JSON array, e.g. ['30ml', '50ml', '100ml']
   imageUrl: text("imageUrl"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  createdAt: integer("createdAt", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
+  updatedAt: integer("updatedAt", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`)
+    .$onUpdate(() => new Date()),
 });
 
 export type Product = typeof products.$inferSelect;
 export type InsertProduct = typeof products.$inferInsert;
 
-export const cartItems = mysqlTable("cartItems", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull().references(() => users.id),
-  productId: int("productId").notNull().references(() => products.id),
-  quantity: int("quantity").notNull().default(1),
-  grindOption: varchar("grindOption", { length: 50 }), // selected grind for this item
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+export const cartItems = sqliteTable("cartItems", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  userId: integer("userId").notNull().references(() => users.id),
+  productId: integer("productId").notNull().references(() => products.id),
+  quantity: integer("quantity").notNull().default(1),
+  variantOption: text("variantOption"), // selected variant for this item
+  createdAt: integer("createdAt", { mode: "timestamp" }).notNull().default(sql`(unixepoch())`),
+  updatedAt: integer("updatedAt", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`)
+    .$onUpdate(() => new Date()),
 });
 
 export type CartItem = typeof cartItems.$inferSelect;

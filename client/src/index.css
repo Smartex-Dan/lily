@@ -8,30 +8,41 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -42,118 +53,351 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+
+/* =========================================================
+   LILY — UNIQUE CHIC INSPIRED PALETTE
+   ========================================================= */
+
 :root {
-  /* 1970s Retro-Futurist Palette */
-  --burnt-orange: oklch(0.6 0.22 35);
-  --sepia-brown: oklch(0.45 0.12 40);
-  --cream: oklch(0.95 0.01 90);
-  --vibrant-yellow: oklch(0.8 0.25 90);
-  --dark-brown: oklch(0.25 0.08 40);
-  --soft-gold: oklch(0.7 0.18 70);
+  /*
+   * Brand colors
+   */
+  --hot-pink: oklch(0.62 0.24 345);
+  --fuchsia: oklch(0.58 0.25 340);
+  --deep-pink: oklch(0.48 0.22 342);
 
-  --primary: oklch(0.6 0.22 35);
-  --primary-foreground: oklch(0.95 0.01 90);
-  --sidebar-primary: oklch(0.6 0.22 35);
-  --sidebar-primary-foreground: oklch(0.95 0.01 90);
-  --chart-1: oklch(0.7 0.18 70);
-  --chart-2: oklch(0.6 0.22 35);
-  --chart-3: oklch(0.45 0.12 40);
-  --chart-4: oklch(0.8 0.25 90);
-  --chart-5: oklch(0.25 0.08 40);
-  --radius: 0.65rem;
+  --blush: oklch(0.95 0.035 345);
+  --soft-pink: oklch(0.90 0.075 345);
+  --pale-pink: oklch(0.975 0.018 345);
 
-  --background: oklch(0.95 0.01 90);
-  --foreground: oklch(0.25 0.08 40);
-  --card: oklch(0.98 0.005 90);
-  --card-foreground: oklch(0.25 0.08 40);
-  --popover: oklch(0.98 0.005 90);
-  --popover-foreground: oklch(0.25 0.08 40);
-  --secondary: oklch(0.7 0.18 70);
-  --secondary-foreground: oklch(0.25 0.08 40);
-  --muted: oklch(0.75 0.08 40);
-  --muted-foreground: oklch(0.45 0.08 40);
-  --accent: oklch(0.6 0.22 35);
-  --accent-foreground: oklch(0.95 0.01 90);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.85 0.05 40);
-  --input: oklch(0.98 0.005 90);
-  --ring: oklch(0.6 0.22 35);
-  --sidebar: oklch(0.95 0.01 90);
-  --sidebar-foreground: oklch(0.25 0.08 40);
-  --sidebar-accent: oklch(0.6 0.22 35);
-  --sidebar-accent-foreground: oklch(0.95 0.01 90);
-  --sidebar-border: oklch(0.85 0.05 40);
-  --sidebar-ring: oklch(0.6 0.22 35);
+  --ivory: oklch(0.985 0.008 75);
+  --warm-white: oklch(0.995 0.004 75);
+
+  --deep-plum: oklch(0.28 0.065 335);
+  --plum: oklch(0.36 0.075 340);
+
+  --champagne: oklch(0.82 0.105 80);
+
+
+  /*
+   * Core theme
+   */
+  --background: var(--ivory);
+  --foreground: var(--deep-plum);
+
+  --card: var(--warm-white);
+  --card-foreground: var(--deep-plum);
+
+  --popover: var(--warm-white);
+  --popover-foreground: var(--deep-plum);
+
+  --primary: var(--hot-pink);
+  --primary-foreground: oklch(0.99 0.005 345);
+
+  --secondary: var(--blush);
+  --secondary-foreground: var(--deep-plum);
+
+  --muted: var(--pale-pink);
+  --muted-foreground: oklch(0.50 0.07 340);
+
+  --accent: var(--champagne);
+  --accent-foreground: var(--deep-plum);
+
+  --destructive: oklch(0.58 0.23 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.89 0.045 345);
+  --input: oklch(0.96 0.018 345);
+  --ring: var(--hot-pink);
+
+
+  /*
+   * Charts
+   */
+  --chart-1: var(--hot-pink);
+  --chart-2: var(--fuchsia);
+  --chart-3: var(--deep-pink);
+  --chart-4: var(--soft-pink);
+  --chart-5: var(--champagne);
+
+
+  /*
+   * Sidebar
+   */
+  --sidebar: var(--warm-white);
+  --sidebar-foreground: var(--deep-plum);
+
+  --sidebar-primary: var(--hot-pink);
+  --sidebar-primary-foreground: oklch(0.99 0.005 345);
+
+  --sidebar-accent: var(--blush);
+  --sidebar-accent-foreground: var(--deep-plum);
+
+  --sidebar-border: oklch(0.89 0.045 345);
+  --sidebar-ring: var(--hot-pink);
+
+
+  /*
+   * Global radius
+   */
+  --radius: 0.75rem;
 }
 
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+
   body {
-    background: linear-gradient(135deg, oklch(0.6 0.22 35) 0%, oklch(0.45 0.12 40) 100%);
-    color: hsl(var(--foreground));
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-      Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+      radial-gradient(
+        circle at 15% 10%,
+        oklch(0.98 0.025 345 / 0.9) 0%,
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 90% 85%,
+        oklch(0.94 0.045 345 / 0.65) 0%,
+        transparent 35%
+      ),
+      var(--background);
+
+    color: var(--foreground);
+
+    font-family:
+      "Poppins",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      "Fira Sans",
+      "Droid Sans",
+      "Helvetica Neue",
       sans-serif;
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    min-height: 100vh;
   }
 
-  /* Geometric decorative elements */
+
+  /*
+   * Subtle feminine background texture.
+   * Kept extremely soft so the UI stays clean.
+   */
   body::before {
-    content: '';
+    content: "";
+
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+
     pointer-events: none;
     z-index: -1;
-    background-image: 
-      radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 40% 20%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+
+    background:
+      radial-gradient(
+        circle at 20% 30%,
+        oklch(1 0 0 / 0.55) 0%,
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 80% 70%,
+        oklch(0.90 0.08 345 / 0.12) 0%,
+        transparent 38%
+      );
+
+    opacity: 0.8;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    color: oklch(0.95 0.01 90);
+
+  /*
+   * Headings
+   *
+   * Unique Chic uses elegant, editorial typography.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+
+    color: var(--deep-plum);
+
     font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    letter-spacing: -0.02em;
+
+    letter-spacing: -0.015em;
+
+    text-shadow: none;
   }
+
 
   h1 {
     font-size: 3.5rem;
-    font-family: 'Courier New', monospace;
-    font-weight: 900;
-    letter-spacing: 0.05em;
+
+    font-family:
+      "Playfair Display",
+      Georgia,
+      "Times New Roman",
+      serif;
+
+    font-weight: 700;
   }
+
 
   h2 {
     font-size: 2.5rem;
-    font-family: 'Courier New', monospace;
+
+    font-family:
+      "Playfair Display",
+      Georgia,
+      "Times New Roman",
+      serif;
   }
+
 
   h3 {
     font-size: 1.75rem;
+
+    font-family:
+      "Playfair Display",
+      Georgia,
+      "Times New Roman",
+      serif;
   }
 
+
+  h4,
+  h5,
+  h6 {
+    font-family:
+      "Poppins",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+
+  p {
+    color: var(--plum);
+  }
+
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+
+  /*
+   * Buttons
+   */
   button {
     border-radius: calc(var(--radius) - 2px);
-    transition: all 150ms cubic-bezier(0.23, 1, 0.32, 1);
+
+    transition:
+      transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
   }
+
 
   button:active {
     transform: scale(0.97);
   }
 
+
+  /*
+   * Inputs
+   */
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+
+    background-color: var(--warm-white);
+
+    border-color: var(--border);
+
+    outline-color: var(--ring);
+  }
+
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+
+
+  /*
+   * Selection
+   */
+  ::selection {
+    background: var(--hot-pink);
+    color: var(--warm-white);
+  }
+
+
+  /*
+   * Scrollbar
+   */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+
+  ::-webkit-scrollbar-track {
+    background: var(--pale-pink);
+  }
+
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--soft-pink);
+    border-radius: 999px;
+  }
+
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--hot-pink);
+  }
+
+
+  /*
+   * Container
+   */
   .container {
     width: 100%;
+
     margin-left: auto;
     margin-right: auto;
+
     padding-left: 1rem;
     padding-right: 1rem;
   }
+
 
   @media (min-width: 640px) {
     .container {
@@ -161,11 +405,13 @@
     }
   }
 
+
   @media (min-width: 768px) {
     .container {
       max-width: 768px;
     }
   }
+
 
   @media (min-width: 1024px) {
     .container {
@@ -173,11 +419,13 @@
     }
   }
 
+
   @media (min-width: 1280px) {
     .container {
       max-width: 1280px;
     }
   }
+
 
   @media (min-width: 1536px) {
     .container {
@@ -185,31 +433,221 @@
     }
   }
 
-  /* Retro-futurist accent elements */
+
+  /*
+   * Brand accent
+   */
   .accent-slash {
-    color: oklch(0.8 0.25 90);
+    color: var(--hot-pink);
+
     font-weight: 900;
     font-size: 1.2em;
-    display: inline;
-  }
 
-  /* Smooth transitions */
-  @media (prefers-reduced-motion: no-preference) {
-    * {
-      transition-property: background-color, border-color, color, fill, stroke;
-      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      transition-duration: 200ms;
-    }
+    display: inline;
   }
 }
 
+
+/* =========================================================
+   BRAND UTILITIES
+   ========================================================= */
+
 @layer utilities {
+  /*
+   * Text
+   */
   .text-balance {
     text-wrap: balance;
   }
 
+
+  .text-brand {
+    color: var(--hot-pink);
+  }
+
+
+  .text-brand-dark {
+    color: var(--deep-pink);
+  }
+
+
+  .text-plum {
+    color: var(--deep-plum);
+  }
+
+
+  /*
+   * Backgrounds
+   */
+  .bg-brand {
+    background-color: var(--hot-pink);
+  }
+
+
+  .bg-blush {
+    background-color: var(--blush);
+  }
+
+
+  .bg-pale-pink {
+    background-color: var(--pale-pink);
+  }
+
+
+  .bg-ivory {
+    background-color: var(--ivory);
+  }
+
+
+  /*
+   * Borders
+   */
+  .border-brand {
+    border-color: var(--hot-pink);
+  }
+
+
+  .border-blush {
+    border-color: var(--soft-pink);
+  }
+
+
+  /*
+   * Brand gradient
+   */
+  .bg-brand-gradient {
+    background:
+      linear-gradient(
+        135deg,
+        var(--hot-pink) 0%,
+        var(--fuchsia) 55%,
+        var(--deep-pink) 100%
+      );
+  }
+
+
+  /*
+   * Soft feminine gradient
+   */
+  .bg-blush-gradient {
+    background:
+      linear-gradient(
+        135deg,
+        var(--warm-white) 0%,
+        var(--blush) 50%,
+        var(--soft-pink) 100%
+      );
+  }
+
+
+  /*
+   * Premium brand glow
+   */
+  .brand-glow {
+    box-shadow:
+      0 10px 30px oklch(0.62 0.24 345 / 0.18),
+      0 2px 8px oklch(0.62 0.24 345 / 0.10);
+  }
+
+
+  /*
+   * Glass effect
+   */
+  .glass {
+    background: oklch(0.995 0.004 75 / 0.78);
+
+    border: 1px solid oklch(0.89 0.045 345 / 0.65);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+      0 8px 30px oklch(0.28 0.065 335 / 0.06);
+  }
+
+
+  /*
+   * Brand hover interaction
+   */
+  .brand-hover {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+
+  .brand-hover:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 12px 28px oklch(0.62 0.24 345 / 0.18);
+  }
+
+
+  /*
+   * Preserve the original flex utility behavior.
+   */
   .flex {
     min-width: 0;
     min-height: 0;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY / MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition-property:
+      background-color,
+      border-color,
+      color,
+      fill,
+      stroke,
+      box-shadow,
+      transform,
+      opacity;
+
+    transition-timing-function:
+      cubic-bezier(0.4, 0, 0.2, 1);
+
+    transition-duration: 200ms;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE TYPOGRAPHY
+   ========================================================= */
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
   }
 }

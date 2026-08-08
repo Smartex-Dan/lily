@@ -1,22 +1,11 @@
-import { COOKIE_NAME } from "@shared/const";
-import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { getAllProducts, getProductById, getCartItems, addToCart, updateCartItemQuantity, removeFromCart, clearCart } from "./db";
+import { invokeLLM } from "./_core/llm";
 
 export const appRouter = router({
   system: systemRouter,
-  auth: router({
-    me: publicProcedure.query(opts => opts.ctx.user),
-    logout: publicProcedure.mutation(({ ctx }) => {
-      const cookieOptions = getSessionCookieOptions(ctx.req);
-      ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      return {
-        success: true,
-      } as const;
-    }),
-  }),
 
   products: router({
     list: publicProcedure.query(async () => {
@@ -31,14 +20,12 @@ export const appRouter = router({
 
   cart: router({
     getItems: publicProcedure.query(async ({ ctx }) => {
-      if (!ctx.user) return [];
       return getCartItems(ctx.user.id);
     }),
     addItem: publicProcedure
-      .input(z.object({ productId: z.number(), quantity: z.number(), grindOption: z.string().optional() }))
+      .input(z.object({ productId: z.number(), quantity: z.number(), variantOption: z.string().optional() }))
       .mutation(async ({ ctx, input }) => {
-        if (!ctx.user) throw new Error("Not authenticated");
-        return addToCart(ctx.user.id, input.productId, input.quantity, input.grindOption);
+        return addToCart(ctx.user.id, input.productId, input.quantity, input.variantOption);
       }),
     updateQuantity: publicProcedure
       .input(z.object({ cartItemId: z.number(), quantity: z.number() }))
@@ -51,9 +38,28 @@ export const appRouter = router({
         return removeFromCart(input.cartItemId);
       }),
     clear: publicProcedure.mutation(async ({ ctx }) => {
-      if (!ctx.user) throw new Error("Not authenticated");
       return clearCart(ctx.user.id);
     }),
+  }),
+
+  ai: router({
+    chat: publicProcedure
+      .input(z.object({
+        messages: z.array(z.object({
+          role: z.enum(["system", "user", "assistant"]),
+          content: z.string(),
+        }))
+      }))
+      .mutation(async ({ input }) => {
+        const systemPrompt: { role: "system"; content: string } = {
+          role: "system",
+          content: "You are LILY's assistant. You help customers with skincare recommendations, beauty tips, and questions about LILY's products. Be friendly, knowledgeable, and professional."
+        };
+        const response = await invokeLLM({
+          messages: [systemPrompt, ...input.messages],
+        });
+        return response.choices[0].message.content as string;
+      }),
   }),
 });
 

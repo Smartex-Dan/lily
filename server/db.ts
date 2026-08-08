@@ -1,17 +1,28 @@
-import { eq, and } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/mysql2";
+import { and, eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/better-sqlite3";
+import Database from "better-sqlite3";
+import fs from "node:fs";
+import path from "node:path";
 import { InsertUser, users, products, cartItems } from "../drizzle/schema";
-import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
+// Lazily create the drizzle instance. SQLite is just a local file, so this
+// never fails to "connect" — it creates the file (and its folder) on first use.
 export async function getDb() {
-  if (!_db && process.env.DATABASE_URL) {
+  if (!_db) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      const dbUrl = process.env.DATABASE_URL || "file:./data/lily.sqlite";
+      const filePath = dbUrl.replace(/^file:/, "");
+      const dir = path.dirname(filePath);
+      if (dir && dir !== "." && !fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      const sqlite = new Database(filePath);
+      sqlite.pragma("journal_mode = WAL");
+      _db = drizzle(sqlite);
     } catch (error) {
-      console.warn("[Database] Failed to connect:", error);
+      console.warn("[Database] Failed to open SQLite database:", error);
       _db = null;
     }
   }
@@ -55,9 +66,6 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     if (user.role !== undefined) {
       values.role = user.role;
       updateSet.role = user.role;
-    } else if (user.openId === ENV.ownerOpenId) {
-      values.role = 'admin';
-      updateSet.role = 'admin';
     }
 
     if (!values.lastSignedIn) {
@@ -68,9 +76,10 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       updateSet.lastSignedIn = new Date();
     }
 
-    await db.insert(users).values(values).onDuplicateKeyUpdate({
-      set: updateSet,
-    });
+    await db
+      .insert(users)
+      .values(values)
+      .onConflictDoUpdate({ target: users.openId, set: updateSet });
   } catch (error) {
     console.error("[Database] Failed to upsert user:", error);
     throw error;
@@ -105,19 +114,32 @@ export async function getProductById(id: number) {
 export async function getCartItems(userId: number) {
   const db = await getDb();
   if (!db) return [];
-  const result = await db.select().from(cartItems).where(eq(cartItems.userId, userId));
+  const result = await db
+    .select({
+      id: cartItems.id,
+      userId: cartItems.userId,
+      productId: cartItems.productId,
+      quantity: cartItems.quantity,
+      variantOption: cartItems.variantOption,
+      createdAt: cartItems.createdAt,
+      updatedAt: cartItems.updatedAt,
+      product: products,
+    })
+    .from(cartItems)
+    .innerJoin(products, eq(cartItems.productId, products.id))
+    .where(eq(cartItems.userId, userId));
   return result;
 }
 
-export async function addToCart(userId: number, productId: number, quantity: number, grindOption?: string) {
+export async function addToCart(userId: number, productId: number, quantity: number, variantOption?: string) {
   const db = await getDb();
   if (!db) return;
-  
+
   // Check if item already in cart
   const existing = await db.select().from(cartItems)
     .where(and(eq(cartItems.userId, userId), eq(cartItems.productId, productId)))
     .limit(1);
-  
+
   if (existing.length > 0) {
     // Update quantity
     await db.update(cartItems)
@@ -129,7 +151,7 @@ export async function addToCart(userId: number, productId: number, quantity: num
       userId,
       productId,
       quantity,
-      grindOption,
+      variantOption,
     });
   }
 }
@@ -137,7 +159,7 @@ export async function addToCart(userId: number, productId: number, quantity: num
 export async function updateCartItemQuantity(cartItemId: number, quantity: number) {
   const db = await getDb();
   if (!db) return;
-  
+
   if (quantity <= 0) {
     await db.delete(cartItems).where(eq(cartItems.id, cartItemId));
   } else {
